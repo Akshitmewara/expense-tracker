@@ -75,38 +75,47 @@ h1,h2,h3{margin:0}
 #savedBanner button{margin-top:12px}
 
 /* ---------- Tap screen ---------- */
-.type-toggle{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:16px 0 4px}
-.type-toggle button{
-  flex:1;border:0;border-radius:999px;background:transparent;color:var(--ink2);
-  font-size:15px;font-weight:700;padding:9px 0;min-height:2.5rem;
-}
-.type-toggle button.on-expense{background:var(--red);color:#fff}
-.type-toggle button.on-income{background:var(--accent);color:var(--accent-ink)}
-.amount-display{text-align:center;padding:14px 0 4px}
-.amount-display .cur{font-size:30px;color:var(--ink3);font-weight:700;vertical-align:top}
+#view-tap.active{display:flex;flex-direction:column;min-height:100%;padding-top:calc(env(safe-area-inset-top,0px) + 8px);animation:none}
+#view-tap .tap-top{flex:none}
+#view-tap .tap-spacer{flex:1 1 auto;display:flex;align-items:flex-end;justify-content:flex-end;min-height:10px}
+#view-tap .tap-bottom{flex:none}
+body.is-tap main#mainScroll{padding-bottom:0}
+.howmuch{text-align:center;color:var(--ink3);font-size:13px;font-weight:600;margin-top:6px}
+.amount-display{text-align:center;padding:4px 0 10px}
+.amount-display .cur{font-size:72px;color:var(--ink);font-weight:800}
 .amount-display .amt{
-  font-family:var(--font-num);font-size:64px;font-weight:800;letter-spacing:-.02em;line-height:1;
+  font-family:var(--font-num);font-size:76px;font-weight:800;letter-spacing:-.02em;line-height:1;
   word-break:break-all;
 }
 .amount-display .amt.zero{color:var(--ink3)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tap-divider{height:1px;background:var(--line);margin:2px 0 0}
+.credit-pill{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;min-height:0}
+.credit-pill.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:nowrap;gap:8px;margin:14px -16px 0;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
 .chip{
-  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  flex:none;border:1.5px solid transparent;background:var(--card);color:var(--ink2);
   border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;
-  display:inline-flex;align-items:center;gap:6px;min-height:2.5rem;
+  display:inline-flex;align-items:center;gap:6px;min-height:0;white-space:nowrap;
 }
-.chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.chip.sel{border-color:var(--accent);background:var(--card2);box-shadow:inset 0 0 0 1px var(--accent)}
-.date-row{display:flex;gap:8px;margin:12px 0 0}
+.date-row{display:flex;gap:4px;margin:12px 0 0;align-items:center}
 .date-row button{
-  flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);
-  border-radius:var(--r-md);font-size:14px;font-weight:700;padding:9px 0;
+  flex:none;border:0;background:transparent;color:var(--ink3);
+  border-radius:999px;font-size:14px;font-weight:600;padding:7px 13px;min-height:0;
 }
-.date-row button.sel{border-color:var(--accent);color:var(--ink);background:var(--card2)}
+.date-row button.sel{background:var(--card2);color:var(--ink)}
 .date-row input[type="date"]{
-  flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:var(--r-md);padding:8px;font-size:14px;display:none;
+  flex:none;border:0;background:transparent;color:var(--ink);
+  border-radius:999px;padding:6px 2px;font-size:14px;display:none;min-height:0;
 }
+.note-pay-row{display:flex;align-items:center;gap:10px;margin:12px 0 0;min-height:32px}
+.note-link{flex:1;min-width:0;border:0;background:transparent;color:var(--ink3);font-size:14px;font-weight:600;padding:6px 0;min-height:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-link.has-note{color:var(--ink2)}
+.note-inline{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--ink);font-size:14px;padding:6px 2px;border-radius:0;min-height:0}
+.note-inline:focus{outline:none;border-bottom-color:var(--accent)}
+.pay-wrap{margin-left:auto;position:relative;flex:none}
+.pay-wrap select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 24px 7px 12px;font-size:13px;font-weight:700;min-height:0}
+.pay-chev{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ink3);font-size:11px;line-height:1}
 .field{margin-top:12px}
 .field label{display:block;font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
 .field input[type="text"],.field select,.field input[type="number"],.field input[type="date"],.field textarea{
@@ -114,20 +123,20 @@ h1,h2,h3{margin:0}
   border-radius:var(--r-md);padding:11px 12px;font-size:15px;
 }
 .field textarea{resize:vertical;min-height:64px}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .keypad button{
   border:1px solid var(--line);background:var(--card);color:var(--ink);
   font-family:var(--font-num);font-size:24px;font-weight:700;
-  border-radius:var(--r-md);padding:13px 0;min-height:3.4rem;
+  border-radius:var(--r-md);padding:11px 0;min-height:3.2rem;
 }
 .keypad button:active{background:var(--card2)}
 .keypad button.fn{font-size:17px;color:var(--ink2)}
 .save-btn{
-  width:100%;margin-top:14px;border:0;border-radius:var(--r-lg);
+  width:100%;margin-top:12px;border:0;border-radius:var(--r-lg);
   background:var(--accent);color:var(--accent-ink);
-  font-size:18px;font-weight:800;padding:16px 0;min-height:3.5rem;
+  font-size:18px;font-weight:800;padding:15px 0;min-height:3.4rem;
 }
-.save-btn:disabled{opacity:.4}
+.save-btn:disabled{background:var(--card2);color:var(--ink3);opacity:1}
 .save-btn:active{filter:brightness(1.08)}
 
 /* ---------- Cards / generic ---------- */
@@ -232,6 +241,14 @@ table.mini tr:last-child td{border-bottom:0}
 }
 .tabbar button .gi{font-size:20px;line-height:1}
 .tabbar button.sel{color:var(--accent)}
+.tabbar button[data-nav="tap"] .gi{
+  width:38px;height:38px;border-radius:50%;background:var(--card2);
+  display:flex;align-items:center;justify-content:center;font-size:21px;
+}
+.tabbar button[data-nav="tap"].sel .gi{background:var(--accent);color:var(--accent-ink)}
+.hist-head{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.hist-title{font-weight:800;font-size:17px}
+.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 11px;font-size:16px;min-height:0}
 
 /* ---------- Lists in More ---------- */
 .menuitem{
@@ -294,7 +311,7 @@ dialog h3{font-size:17px;margin-bottom:6px}
 </style>
 </head>
 <body>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="wrap">
     <div class="brand">₹ Expense <span>Tracker</span></div>
     <div class="monthlbl" id="topMonth"></div>
@@ -314,43 +331,48 @@ dialog h3{font-size:17px;margin-bottom:6px}
 
   <!-- ============ TAP ============ -->
   <section class="view" id="view-tap">
-    <div class="type-toggle" role="tablist" aria-label="Entry type">
-      <button id="typeExpense" class="on-expense" type="button">Expense</button>
-      <button id="typeIncome" type="button">Income</button>
+    <div class="tap-top">
+      <div class="howmuch">How much?</div>
+      <div class="amount-display">
+        <span class="cur">₹</span><span class="amt zero" id="amtDisplay">0</span>
+      </div>
+      <div class="tap-divider"></div>
+      <div class="chips" id="chipRow" aria-label="Categories"></div>
+      <div class="date-row" role="group" aria-label="Date">
+        <button type="button" id="dateToday" class="sel">Today</button>
+        <button type="button" id="dateYday">Yesterday</button>
+        <button type="button" id="datePick">Pick date</button>
+        <input type="date" id="dateInput" aria-label="Pick a date" />
+      </div>
+      <div class="note-pay-row">
+        <button type="button" id="noteToggle" class="note-link">+ add note</button>
+        <input type="text" id="noteInput" class="note-inline hidden" placeholder="What was this for? (merchant, item…)" autocomplete="off" />
+        <span class="pay-wrap"><select id="payInput" aria-label="Payment method">
+          <option>UPI</option><option>Cash</option><option>Card</option>
+          <option>Bank transfer</option><option>Wallet</option><option>Other</option>
+        </select><span class="pay-chev" aria-hidden="true">⌄</span></span>
+      </div>
     </div>
-    <div class="amount-display">
-      <span class="cur">₹</span><span class="amt zero" id="amtDisplay">0</span>
+    <div class="tap-spacer">
+      <button type="button" id="creditPill" class="credit-pill" aria-pressed="false">Credit</button>
     </div>
-    <div class="chips" id="chipRow" aria-label="Categories"></div>
-    <div class="date-row" role="group" aria-label="Date">
-      <button type="button" id="dateToday" class="sel">Today</button>
-      <button type="button" id="dateYday">Yesterday</button>
-      <button type="button" id="datePick">Pick date</button>
-      <input type="date" id="dateInput" aria-label="Pick a date" />
+    <div class="tap-bottom">
+      <div class="keypad" id="keypad" aria-label="Amount keypad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="." class="fn">.</button><button type="button" data-k="0">0</button><button type="button" data-k="back" class="fn">⌫</button>
+      </div>
+      <button class="save-btn" id="saveBtn" type="button" disabled>Save</button>
     </div>
-    <div class="field">
-      <label for="noteInput">Note</label>
-      <input type="text" id="noteInput" placeholder="What was this for? (merchant, item…)" autocomplete="off" />
-    </div>
-    <div class="field">
-      <label for="payInput">Payment method</label>
-      <select id="payInput">
-        <option>UPI</option><option>Cash</option><option>Card</option>
-        <option>Bank transfer</option><option>Wallet</option><option>Other</option>
-      </select>
-    </div>
-    <div class="keypad" id="keypad" aria-label="Amount keypad">
-      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
-      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
-      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
-      <button type="button" data-k="." class="fn">.</button><button type="button" data-k="0">0</button><button type="button" data-k="back" class="fn">⌫</button>
-    </div>
-    <button class="save-btn" id="saveBtn" type="button" disabled>Save expense</button>
-    <p class="tiny muted" style="text-align:center;margin:10px 0 4px">Tip: double-tap the back of your iPhone to log in seconds — setup guide is in More → Settings.</p>
   </section>
 
   <!-- ============ HISTORY ============ -->
   <section class="view" id="view-history">
+    <div class="hist-head">
+      <span class="hist-title">History</span>
+      <button type="button" class="icon-btn" data-goto="more" aria-label="Settings and more">⚙️</button>
+    </div>
     <div class="filters" id="histFilters">
       <button type="button" data-f="today">Today</button>
       <button type="button" data-f="week">This week</button>
@@ -364,6 +386,7 @@ dialog h3{font-size:17px;margin-bottom:6px}
 
   <!-- ============ ANALYTICS ============ -->
   <section class="view" id="view-analytics">
+    <button class="menuitem" type="button" data-goto="budgets" style="margin-top:14px"><span class="gi">🎯</span>Budgets<span class="arr">›</span></button>
     <div class="seg" style="margin-top:14px" role="tablist" aria-label="Analytics period">
       <button type="button" id="anMonthBtn" class="sel">Month</button>
       <button type="button" id="anYearBtn">Year</button>
@@ -380,6 +403,7 @@ dialog h3{font-size:17px;margin-bottom:6px}
 
   <!-- ============ BUDGETS ============ -->
   <section class="view" id="view-budgets">
+    <div class="btnrow" style="margin-top:14px"><button class="btn" type="button" data-back="analytics">‹ Analytics</button></div>
     <div id="budgetIntel"></div>
     <div class="card">
       <h3>Category budgets <span class="sub" id="budgetCycleLbl"></span></h3>
@@ -540,6 +564,7 @@ dialog h3{font-size:17px;margin-bottom:6px}
 
     <div class="card">
       <h3>Back Tap — log by tapping your iPhone's back</h3>
+      <p class="tiny muted" style="margin:0 0 8px">Tip: double-tap the back of your iPhone to log in seconds — set it up below.</p>
       <div class="guide">
         <p>Back Tap can only run an Apple <b>Shortcut</b> — so the Shortcut asks for the amount, builds this tracker's link, and opens it. The tracker saves the entry by itself and shows a <b>Saved</b> confirmation. Set it up once:</p>
         <ol>
@@ -606,11 +631,9 @@ dialog h3{font-size:17px;margin-bottom:6px}
 
 <nav class="tabbar" aria-label="Main">
   <div class="inner">
-    <button type="button" data-nav="tap" class="sel"><span class="gi">👆</span>Tap</button>
     <button type="button" data-nav="history"><span class="gi">🕘</span>History</button>
+    <button type="button" data-nav="tap" class="sel"><span class="gi">◎</span>Tap</button>
     <button type="button" data-nav="analytics"><span class="gi">📊</span>Analytics</button>
-    <button type="button" data-nav="budgets"><span class="gi">🎯</span>Budgets</button>
-    <button type="button" data-nav="more"><span class="gi">•••</span>More</button>
   </div>
 </nav>
 <script>
@@ -719,7 +742,7 @@ function cycleFor(ref){
 function inRange(tx, a, b){ var d = parseD(tx.date); return d>=a && d<=b; }
 
 /* ================= Navigation ================= */
-var MAIN_VIEWS = ["tap","history","analytics","budgets","more"];
+var MAIN_VIEWS = ["tap","history","analytics"];
 function show(view){
   var all = document.querySelectorAll(".view");
   for(var i=0;i<all.length;i++) all[i].classList.remove("active");
@@ -727,6 +750,9 @@ function show(view){
   var navs = document.querySelectorAll(".tabbar button");
   for(var j=0;j<navs.length;j++) navs[j].classList.toggle("sel", navs[j].getAttribute("data-nav")===view);
   $("mainScroll").scrollTop=0;
+  var tb=document.getElementById("topbar");
+  if(tb) tb.style.display = (view==="tap") ? "none" : "";
+  document.body.classList.toggle("is-tap", view==="tap");
   if(view==="history") renderHistory();
   if(view==="analytics") renderAnalytics();
   if(view==="budgets") renderBudgets();
@@ -747,16 +773,46 @@ $("topMonth").textContent = new Date().toLocaleDateString("en-IN",{month:"long",
 
 /* ================= Tap screen ================= */
 var tap = { type:"expense", amount:"", category:null, dateMode:"today", date: todayStr() };
+var INCOME_CATS = ["Salary","Freelance","Business","Interest","Other Income","Other"];
+var INCOME_ONLY = ["Salary","Freelance","Business","Interest","Other Income"];
+function shortName(n){
+  var s = String(n||"").split(" & ")[0];
+  return s || n;
+}
+function catsForMode(){
+  var list;
+  if(tap.type==="income"){
+    var used={};
+    S.txs.forEach(function(tx){ if(tx.type==="income") used[tx.category]=1; });
+    list = S.cats.filter(function(c){ return INCOME_CATS.indexOf(c.name)!==-1 || used[c.name]; });
+  } else {
+    list = S.cats.filter(function(c){ return INCOME_ONLY.indexOf(c.name)===-1; });
+  }
+  return list.length ? list : S.cats;
+}
 function renderChips(){
   var row = $("chipRow"); row.innerHTML="";
-  S.cats.forEach(function(c){
+  var list = catsForMode();
+  if(!tap.category || !catExists(tap.category)){
+    tap.category = list.length ? list[0].name : null;
+  }
+  var shown = list.slice();
+  if(tap.category && !shown.some(function(c){ return c.name===tap.category; })){
+    shown.push(catOf(tap.category));
+  }
+  shown.forEach(function(c){
     var b=document.createElement("button");
-    b.type="button"; b.className="chip"+(tap.category===c.name?" sel":"");
-    b.innerHTML='<span class="dot" style="background:'+esc(c.color)+'"></span>'+esc(c.emoji)+" "+esc(c.name);
+    b.type="button"; b.className="chip";
+    b.innerHTML=esc(c.emoji)+" "+esc(shortName(c.name));
+    if(tap.category===c.name){
+      b.classList.add("sel");
+      b.style.borderColor=c.color;
+      b.style.background=c.color+"26";
+      b.style.color=c.color;
+    }
     b.addEventListener("click",function(){ tap.category=c.name; renderChips(); updateSaveBtn(); });
     row.appendChild(b);
   });
-  if(!tap.category && S.cats.length) tap.category = S.cats[0].name, renderChips();
 }
 function renderAmt(){
   var d = $("amtDisplay");
@@ -766,16 +822,38 @@ function renderAmt(){
 function updateSaveBtn(){
   var ok = parseFloat(tap.amount)>0 && tap.category;
   $("saveBtn").disabled = !ok;
-  $("saveBtn").textContent = tap.type==="expense" ? "Save expense" : "Save income";
+  $("saveBtn").textContent = "Save";
 }
 function setType(t){
   tap.type=t;
-  $("typeExpense").className = t==="expense" ? "on-expense" : "";
-  $("typeIncome").className = t==="income" ? "on-income" : "";
-  updateSaveBtn();
+  var list=catsForMode();
+  if(!tap.category || !list.some(function(c){ return c.name===tap.category; })){
+    tap.category = list.length ? list[0].name : null;
+  }
+  var pill=$("creditPill");
+  pill.classList.toggle("on", t==="income");
+  pill.setAttribute("aria-pressed", t==="income" ? "true" : "false");
+  renderChips(); updateSaveBtn();
 }
-$("typeExpense").addEventListener("click",function(){ setType("expense"); });
-$("typeIncome").addEventListener("click",function(){ setType("income"); });
+$("creditPill").addEventListener("click",function(){ setType(tap.type==="income" ? "expense" : "income"); });
+/* Note: collapsed "+ add note" text; tap to expand an inline input */
+function syncNoteUI(){
+  var v=$("noteInput").value.trim();
+  var lbl=$("noteToggle");
+  lbl.textContent = v ? v : "+ add note";
+  lbl.classList.toggle("has-note", !!v);
+}
+$("noteToggle").addEventListener("click",function(){
+  $("noteToggle").classList.add("hidden");
+  var inp=$("noteInput"); inp.classList.remove("hidden"); inp.focus();
+});
+function collapseNote(){
+  $("noteInput").classList.add("hidden");
+  $("noteToggle").classList.remove("hidden");
+  syncNoteUI();
+}
+$("noteInput").addEventListener("blur",collapseNote);
+$("noteInput").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); this.blur(); } });
 $("keypad").addEventListener("click",function(e){
   var b=e.target.closest("button[data-k]"); if(!b) return;
   var k=b.getAttribute("data-k");
@@ -813,7 +891,7 @@ $("saveBtn").addEventListener("click",function(){
   addTx({ amount:amt, type:tap.type, category:tap.category,
           note:$("noteInput").value.trim(), payment:$("payInput").value, date:tap.date });
   toast((tap.type==="expense"?"Expense":"Income")+" saved — "+fmt(amt));
-  tap.amount=""; $("noteInput").value=""; renderAmt(); updateSaveBtn();
+  tap.amount=""; $("noteInput").value=""; syncNoteUI(); renderAmt(); updateSaveBtn();
 });
 
 /* ================= History ================= */
@@ -1548,7 +1626,7 @@ $("impJsonFile").addEventListener("change",function(){
       S={ txs:data.txs, cats:(data.cats&&data.cats.length?data.cats:defaultCats()),
           budgets:data.budgets||{}, investments:data.investments||[], recurring:data.recurring||[],
           settings:Object.assign({payday:1,currency:"INR"},data.settings||{}) };
-      save(); tap.category=null; renderChips(); renderAmt(); updateSaveBtn(); show("history");
+      save(); tap.category=null; $("noteInput").value=""; syncNoteUI(); renderChips(); renderAmt(); updateSaveBtn(); show("history");
       toast("Backup imported — "+S.txs.length+" entries restored");
     }catch(e){ toast("That file is not a valid tracker backup"); }
   };
@@ -1556,7 +1634,7 @@ $("impJsonFile").addEventListener("change",function(){
 });
 $("wipeBtn").addEventListener("click",function(){
   if(this.getAttribute("data-arm")==="1"){
-    S=freshState(); save(); tap.category=null; renderChips(); renderAmt(); updateSaveBtn();
+    S=freshState(); save(); tap.category=null; $("noteInput").value=""; syncNoteUI(); renderChips(); renderAmt(); updateSaveBtn();
     this.removeAttribute("data-arm"); this.textContent="Erase everything on this phone";
     show("tap"); toast("All data erased on this phone");
   } else {
@@ -1592,9 +1670,10 @@ function handleQuickAdd(){
     return true;
   }
   /* No amount: open Tap with the category (and type) preselected */
-  if(cat){ tap.category=cat; }
   setType(type);
+  if(cat){ tap.category=cat; renderChips(); }
   if(q.get("note")) $("noteInput").value=q.get("note");
+  syncNoteUI();
   history.replaceState(null,"",location.pathname);
   return false;
 }
@@ -1607,8 +1686,9 @@ renderChips();
 renderAmt();
 updateSaveBtn();
 setDateMode("today");
+syncNoteUI();
 var quickSaved=handleQuickAdd();
-renderChips(); renderAmt(); updateSaveBtn();
+renderChips(); renderAmt(); updateSaveBtn(); syncNoteUI();
 show(quickSaved ? "tap" : "tap");
 if(quickSaved) $("mainScroll").scrollTop=0;
 </script>
