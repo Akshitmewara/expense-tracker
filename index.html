@@ -566,23 +566,26 @@ dialog h3{font-size:17px;margin-bottom:6px}
       <h3>Back Tap — log by tapping your iPhone's back</h3>
       <p class="tiny muted" style="margin:0 0 8px">Tip: double-tap the back of your iPhone to log in seconds — set it up below.</p>
       <div class="guide">
-        <p>Back Tap can only run an Apple <b>Shortcut</b> — so the Shortcut asks for the amount, builds this tracker's link, and opens it. The tracker saves the entry by itself and shows a <b>Saved</b> confirmation. Set it up once:</p>
+        <p>Back Tap can't talk to a website directly — iOS only lets it run an Apple <b>Shortcut</b>. So the Shortcut asks you for the amount and the category, builds this tracker's link, and opens it. The tracker saves the entry by itself and shows a <b>Saved</b> confirmation. Set it up once:</p>
         <ol>
           <li>Open the <b>Shortcuts</b> app → <b>+</b> → name it <b>Log Expense</b>.</li>
           <li>Add action <b>Ask for Input</b> — type <b>Number</b>, prompt “Amount?”.</li>
-          <li>Add action <b>Text</b> and paste the link below, replacing <b>AMOUNT</b> with the <i>Provided Input</i> variable from step 2 (tap the text, choose the variable above the keyboard).</li>
+          <li>Add action <b>List</b> and add your categories, one per line: Food &amp; Drink, Groceries, Transport, Shopping, Bills &amp; Utilities, Health, Entertainment, Travel, Education, Other.</li>
+          <li>Add action <b>Choose from List</b> (uses the list from step 3), prompt “Category?”.</li>
+          <li>Add action <b>Text</b> and paste the expense link below. Replace <b>AMOUNT</b> with the <i>Provided Input</i> variable (step 2) and <b>CATEGORY</b> with the <i>Chosen Item</i> variable (step 4) — tap the text, choose the variable above the keyboard.</li>
           <li>Add action <b>Open URLs</b> with that text.</li>
-          <li>Repeat for income: name it <b>Log Income</b> and use the income link.</li>
+          <li>Repeat for income: name it <b>Log Income</b>, use the income link, and list the income categories instead (Salary, Freelance, Business, Interest, Other Income, Other).</li>
           <li>Then go to <b>Settings → Accessibility → Touch → Back Tap</b>: set <b>Double Tap → Log Expense</b> and <b>Triple Tap → Log Income</b>.</li>
         </ol>
-        <p><b>Expense link</b> (edit the category to any of your categories):</p>
+        <p><b>Expense link</b>:</p>
         <code class="link" id="btExpenseLink"></code>
         <div class="btnrow"><button class="btn" id="btCopyExp" type="button">Copy expense link</button></div>
         <p style="margin-top:12px"><b>Income link:</b></p>
         <code class="link" id="btIncomeLink"></code>
         <div class="btnrow"><button class="btn" id="btCopyInc" type="button">Copy income link</button></div>
-        <p style="margin-top:12px">Link format: <b>amount</b>, <b>category</b>, <b>type</b> (expense / income) and <b>note</b> are all optional except amount — with no amount, the tracker just opens on the Tap screen with that category ready. Try it:</p>
+        <p style="margin-top:12px">Link format: <b>amount</b>, <b>category</b>, <b>type</b> (expense / income), <b>note</b> and <b>payment</b> are all optional except amount — with no amount, the tracker just opens on the Tap screen with that category ready. Try it:</p>
         <div class="btnrow"><a class="btn primary btnlike" id="btTestLink" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Test: log a ₹1 Back Tap expense</a></div>
+        <p class="tiny muted" style="margin-top:10px">Note: Back Tap opens Safari to this link to save — it can't log silently in the background. That silent version needs the native app; this is the closest a website can get.</p>
       </div>
     </div>
 
@@ -1547,8 +1550,8 @@ function renderSettings(){
   syncPickers();
   /* Back Tap links */
   var base=location.href.split("?")[0].split("#")[0];
-  var expL=base+"?amount=AMOUNT&category="+encodeURIComponent("Food & Drink")+"&type=expense&note=Back+Tap";
-  var incL=base+"?amount=AMOUNT&category="+encodeURIComponent("Salary")+"&type=income&note=Back+Tap";
+  var expL=base+"?amount=AMOUNT&category=CATEGORY&type=expense&note=Back+Tap";
+  var incL=base+"?amount=AMOUNT&category=CATEGORY&type=income&note=Back+Tap";
   $("btExpenseLink").textContent=expL;
   $("btIncomeLink").textContent=incL;
   $("btCopyExp").onclick=function(){ copyText(expL,"Expense link copied"); };
