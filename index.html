@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Expenses" />
 <meta name="theme-color" content="#000000" />
+<script>try{var __vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--vh',(__vh*0.01)+'px')}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{
@@ -33,9 +34,9 @@ html,body{margin:0;padding:0;height:100%}
 body{
   font-family:var(--font); background:var(--bg); color:var(--ink);
   -webkit-tap-highlight-color:transparent;
-  display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+  display:flex;flex-direction:column;height:100vh;height:100dvh;height:calc(var(--vh,1vh)*100);overflow:hidden;
 }
-main#mainScroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+main#mainScroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:22px}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),a.btnlike{min-height:2.25rem}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit}
@@ -79,6 +80,7 @@ h1,h2,h3{margin:0}
 #view-tap .tap-top{flex:none}
 #view-tap .tap-spacer{flex:1 1 auto;display:flex;align-items:flex-end;justify-content:flex-end;min-height:10px}
 #view-tap .tap-bottom{flex:none}
+body.is-tap main#mainScroll{padding-bottom:0}
 .howmuch{text-align:center;color:var(--ink3);font-size:13px;font-weight:600;margin-top:6px}
 .amount-display{text-align:center;padding:4px 0 10px}
 .amount-display .cur{font-size:72px;color:var(--ink);font-weight:800}
@@ -227,7 +229,7 @@ table.mini tr:last-child td{border-bottom:0}
 
 /* ---------- Bottom nav ---------- */
 .tabbar{
-  position:fixed;left:0;right:0;bottom:0;flex:none;z-index:40;
+  flex:none;z-index:40;
   background:color-mix(in srgb, var(--bg2) 94%, transparent);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-top:1px solid var(--line);
@@ -660,6 +662,20 @@ dialog h3{font-size:17px;margin-bottom:6px}
 </nav>
 <script>
 "use strict";
+/* iPhone Safari measures the viewport with its toolbar showing, then leaves
+   a dead gap at the bottom when the toolbar hides. Measure the real visible
+   height and drive the layout from it, so the bottom nav sits flush. */
+function fixVH(){
+  var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+  document.documentElement.style.setProperty('--vh',(h*0.01)+'px');
+}
+fixVH();
+window.addEventListener('resize',fixVH);
+window.addEventListener('orientationchange',fixVH);
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',fixVH);
+  window.visualViewport.addEventListener('scroll',fixVH);
+}
 /* ================= Storage ================= */
 var LS_KEY = "expense-tracker-web-v1";
 var PALETTE = ["#2fd08c","#f2b544","#ff6b5e","#4da3ff","#2dd4bf","#f472b6","#fb923c","#a78bfa","#a3e635","#94a3b8","#facc15","#38bdf8"];
