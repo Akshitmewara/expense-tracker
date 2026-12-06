@@ -13,7 +13,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Expenses" />
 <meta name="theme-color" content="#000000" />
-<script>try{var __vh=window.innerHeight||((window.visualViewport&&window.visualViewport.height)||0);document.documentElement.style.setProperty('--vh',(__vh*0.01)+'px')}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{
@@ -31,10 +30,11 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%}
+html{height:-webkit-fill-available}
 body{
   font-family:var(--font); background:var(--bg); color:var(--ink);
   -webkit-tap-highlight-color:transparent;
-  display:flex;flex-direction:column;height:100vh;height:100dvh;height:calc(var(--vh,1vh)*100);overflow:hidden;
+  display:flex;flex-direction:column;height:100%;min-height:100vh;min-height:-webkit-fill-available;overflow:hidden;
 }
 main#mainScroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:22px}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),a.btnlike{min-height:2.25rem}
@@ -624,6 +624,12 @@ dialog h3{font-size:17px;margin-bottom:6px}
         <button class="btn danger" id="wipeBtn" type="button">Erase everything on this phone</button>
       </div>
     </div>
+
+    <div class="card">
+      <h3>Screen diagnostics</h3>
+      <p class="small muted" style="margin:0 0 8px">Temporary readout to fix the bottom gap — send these numbers to Boone.</p>
+      <p class="small" id="diagLine" style="margin:0;font-family:monospace">measuring…</p>
+    </div>
   </section>
 </main>
 
@@ -656,20 +662,20 @@ dialog h3{font-size:17px;margin-bottom:6px}
 </nav>
 <script>
 "use strict";
-/* iPhone Safari measures the viewport with its toolbar showing, then leaves
-   a dead gap at the bottom when the toolbar hides. Measure the real visible
-   height and drive the layout from it, so the bottom nav sits flush. */
-function fixVH(){
-  var h=window.innerHeight||((window.visualViewport&&window.visualViewport.height)||0);
-  document.documentElement.style.setProperty('--vh',(h*0.01)+'px');
+/* Temporary screen diagnostics (to fix the bottom gap). */
+function updateDiag(){
+  var el=document.getElementById("diagLine"); if(!el) return;
+  var vv=window.visualViewport;
+  el.textContent="innerHeight="+window.innerHeight
+    +" · visualViewport="+(vv?vv.height:"n/a")
+    +" · screen="+window.screen.height
+    +" · docHeight="+document.documentElement.clientHeight
+    +" · body="+document.body.offsetHeight;
 }
-fixVH();
-window.addEventListener('resize',fixVH);
-window.addEventListener('orientationchange',fixVH);
-if(window.visualViewport){
-  window.visualViewport.addEventListener('resize',fixVH);
-  window.visualViewport.addEventListener('scroll',fixVH);
-}
+window.addEventListener("resize",updateDiag);
+window.addEventListener("orientationchange",updateDiag);
+if(window.visualViewport){window.visualViewport.addEventListener("resize",updateDiag);}
+updateDiag();
 /* ================= Storage ================= */
 var LS_KEY = "expense-tracker-web-v1";
 var PALETTE = ["#2fd08c","#f2b544","#ff6b5e","#4da3ff","#2dd4bf","#f472b6","#fb923c","#a78bfa","#a3e635","#94a3b8","#facc15","#38bdf8"];
