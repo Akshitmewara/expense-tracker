@@ -30,13 +30,13 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%}
-html{height:-webkit-fill-available}
+html{height:-webkit-fill-available;height:100dvh;background:#1c1c1e}
 body{
   font-family:var(--font); background:var(--bg); color:var(--ink);
   -webkit-tap-highlight-color:transparent;
-  display:flex;flex-direction:column;height:100%;min-height:100vh;min-height:-webkit-fill-available;overflow:hidden;
+  display:flex;flex-direction:column;height:100%;min-height:100vh;min-height:-webkit-fill-available;height:100dvh;min-height:100dvh;overflow:hidden;
 }
-main#mainScroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:22px}
+main#mainScroll{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:22px}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),a.btnlike{min-height:2.25rem}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit}
@@ -746,6 +746,7 @@ function copyText(txt, okMsg){
 
 /* Payday cycle: [start, end] inclusive Date objects for the cycle containing `ref` */
 function cycleFor(ref){
+  ref = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate()); /* date-only: time-of-day must not shift day counts */
   var p = Math.min(28, Math.max(1, S.settings.payday||1));
   function boundary(y,m){ return new Date(y,m, Math.min(p, new Date(y,m+1,0).getDate())); }
   var start = boundary(ref.getFullYear(), ref.getMonth());
