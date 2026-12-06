@@ -6,20 +6,20 @@
 <meta name="color-scheme" content="dark" />
 <title>Expense Tracker</title>
 <link rel="icon" href="icon-192.png" type="image/png" />
-<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwZDE1MTIiLCAiZGVzY3JpcHRpb24iOiAiUGVyc29uYWwgZmluYW5jZSBhbmQgZXhwZW5zZSB0cmFja2VyIFx1MjAxNCB0YXAsIGxvZywgYW5kIHN0YXkgb24gYnVkZ2V0LiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiaWNvbnMiOiBbeyJwdXJwb3NlIjogImFueSIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInNyYyI6ICJpY29uLTE5Mi5wbmciLCAidHlwZSI6ICJpbWFnZS9wbmcifSwgeyJwdXJwb3NlIjogImFueSIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInNyYyI6ICJpY29uLTUxMi5wbmciLCAidHlwZSI6ICJpbWFnZS9wbmcifSwgeyJwdXJwb3NlIjogIm1hc2thYmxlIiwgInNpemVzIjogIjUxMng1MTIiLCAic3JjIjogImljb24tNTEyLnBuZyIsICJ0eXBlIjogImltYWdlL3BuZyJ9XSwgIm5hbWUiOiAiRXhwZW5zZSBUcmFja2VyIiwgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwgInNjb3BlIjogIi4vIiwgInNob3J0X25hbWUiOiAiRXhwZW5zZXMiLCAic3RhcnRfdXJsIjogIi4vaW5kZXguaHRtbCIsICJ0aGVtZV9jb2xvciI6ICIjMGQxNTEyIn0=" />
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwMDAwMDAiLCAiZGVzY3JpcHRpb24iOiAiUGVyc29uYWwgZmluYW5jZSBhbmQgZXhwZW5zZSB0cmFja2VyIFx1MjAxNCB0YXAsIGxvZywgYW5kIHN0YXkgb24gYnVkZ2V0LiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiaWNvbnMiOiBbeyJwdXJwb3NlIjogImFueSIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInNyYyI6ICJpY29uLTE5Mi5wbmciLCAidHlwZSI6ICJpbWFnZS9wbmcifSwgeyJwdXJwb3NlIjogImFueSIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInNyYyI6ICJpY29uLTUxMi5wbmciLCAidHlwZSI6ICJpbWFnZS9wbmcifSwgeyJwdXJwb3NlIjogIm1hc2thYmxlIiwgInNpemVzIjogIjUxMng1MTIiLCAic3JjIjogImljb24tNTEyLnBuZyIsICJ0eXBlIjogImltYWdlL3BuZyJ9XSwgIm5hbWUiOiAiRXhwZW5zZSBUcmFja2VyIiwgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwgInNjb3BlIjogIi4vIiwgInNob3J0X25hbWUiOiAiRXhwZW5zZXMiLCAic3RhcnRfdXJsIjogIi4vaW5kZXguaHRtbCIsICJ0aGVtZV9jb2xvciI6ICIjMDAwMDAwIn0=" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Expenses" />
-<meta name="theme-color" content="#0d1512" />
+<meta name="theme-color" content="#000000" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{
   color-scheme: dark;
-  --bg:#0d1512; --bg2:#111c17; --card:#16241d; --card2:#1c2f26;
-  --line:#274034; --line2:#33523f;
-  --ink:#eef5f0; --ink2:#b9cec1; --ink3:#7f9a8a;
+  --bg:#000000; --bg2:#0a0a0a; --card:#1c1c1e; --card2:#2c2c2e;
+  --line:#38383a; --line2:#48484a;
+  --ink:#ffffff; --ink2:#aeaeb2; --ink3:#6e6e73;
   --accent:#2fd08c; --accent-ink:#06231a; --gold:#f2b544;
   --red:#ff6b5e; --red-bg:#3a1d1a;
   --blue:#4da3ff; --teal:#2dd4bf; --pink:#f472b6; --orange:#fb923c; --violet:#a78bfa; --lime:#a3e635;
@@ -35,7 +35,7 @@ body{
   -webkit-tap-highlight-color:transparent;
   display:flex;flex-direction:column;height:100dvh;overflow:hidden;
 }
-main#mainScroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:22px}
+main#mainScroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),a.btnlike{min-height:2.25rem}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit}
@@ -79,7 +79,6 @@ h1,h2,h3{margin:0}
 #view-tap .tap-top{flex:none}
 #view-tap .tap-spacer{flex:1 1 auto;display:flex;align-items:flex-end;justify-content:flex-end;min-height:10px}
 #view-tap .tap-bottom{flex:none}
-body.is-tap main#mainScroll{padding-bottom:0}
 .howmuch{text-align:center;color:var(--ink3);font-size:13px;font-weight:600;margin-top:6px}
 .amount-display{text-align:center;padding:4px 0 10px}
 .amount-display .cur{font-size:72px;color:var(--ink);font-weight:800}
@@ -228,7 +227,7 @@ table.mini tr:last-child td{border-bottom:0}
 
 /* ---------- Bottom nav ---------- */
 .tabbar{
-  flex:none;z-index:40;
+  position:fixed;left:0;right:0;bottom:0;flex:none;z-index:40;
   background:color-mix(in srgb, var(--bg2) 94%, transparent);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-top:1px solid var(--line);
