@@ -88,7 +88,7 @@ body.is-tap main#mainScroll{padding-bottom:0}
   font-family:var(--font-num);font-size:76px;font-weight:800;letter-spacing:-.02em;line-height:1;
   word-break:break-all;
 }
-.amount-display .amt.zero{color:var(--ink3)}
+.amount-display .amt.zero{color:var(--ink)}
 .tap-divider{height:1px;background:var(--line);margin:2px 0 0}
 .credit-pill{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;min-height:0}
 .credit-pill.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -152,14 +152,14 @@ body.is-tap main#mainScroll{padding-bottom:0}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#231a02}
 .btn:disabled{opacity:.45}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
-.seg button{flex:1;border:0;background:transparent;color:var(--ink2);border-radius:999px;font-weight:700;font-size:13.5px;padding:7px 10px}
-.seg button.sel{background:var(--accent);color:var(--accent-ink)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:0;background:var(--card);color:var(--ink2);border-radius:999px;font-weight:700;font-size:13.5px;padding:9px 10px}
+.seg button.sel{background:#ffffff;color:#000000}
 .statgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:13px 12px}
 .stat .k{font-size:11.5px;color:var(--ink3);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .stat .v{font-family:var(--font-num);font-size:19px;font-weight:800;margin-top:3px;word-break:break-word}
-.stat .v.green{color:var(--accent)} .stat .v.red{color:var(--red)}
+.stat .v.green{color:var(--ink)} .stat .v.red{color:var(--ink)}
 .progress{height:9px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:7px}
 .progress i{display:block;height:100%;border-radius:99px;background:var(--accent)}
 .progress i.warn{background:var(--gold)} .progress i.over{background:var(--red)}
@@ -179,7 +179,7 @@ body.is-tap main#mainScroll{padding-bottom:0}
   border:1.5px solid var(--line);background:var(--card);color:var(--ink2);
   border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px;
 }
-.filters button.sel{border-color:var(--accent);color:var(--ink);background:var(--card2)}
+.filters button.sel{border-color:#ffffff;color:#000000;background:#ffffff}
 .searchbox{margin-top:12px}
 .searchbox input{
   width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
@@ -192,27 +192,29 @@ body.is-tap main#mainScroll{padding-bottom:0}
 .period-total .v{font-family:var(--font-num);font-weight:800;font-size:18px}
 .daygroup{margin-top:18px}
 .daygroup .dhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.daygroup .dhead .d{font-weight:800;font-size:14.5px}
+.daygroup .dhead .d{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
 .daygroup .dhead .t{font-family:var(--font-num);font-size:13px;color:var(--ink2)}
 .txrow{
   display:flex;align-items:center;gap:11px;width:100%;text-align:left;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
-  padding:11px 12px;margin-bottom:7px;color:var(--ink);
+  background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  padding:12px 2px;margin-bottom:0;color:var(--ink);
 }
 .txrow .ic{
-  width:40px;height:40px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:19px;
+  width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:19px;
 }
 .txrow .mid{flex:1;min-width:0}
 .txrow .mid .c{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txrow .mid .n{font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txrow .amt{font-family:var(--font-num);font-weight:800;font-size:15px;flex:none}
 .txrow .amt.exp{color:var(--ink)} .txrow .amt.inc{color:var(--accent)}
+.txrow .ramt{text-align:right;flex:none}
+.txrow .rt{display:block;font-size:11.5px;color:var(--ink3);font-weight:600;margin-top:2px}
 
 /* ---------- Analytics ---------- */
 .donut-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .legend{flex:1;min-width:170px}
 .legend .li{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:4px 0}
-.legend .li .dot{width:10px;height:10px;border-radius:3px;flex:none}
+.legend .li .bar{width:3px;align-self:stretch;border-radius:2px;flex:none}
 .legend .li .amt{margin-left:auto;font-family:var(--font-num);font-weight:700}
 .bar-row{display:flex;align-items:center;gap:9px;font-size:13px;padding:5px 0}
 .bar-row .nm{width:104px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
@@ -236,16 +238,12 @@ table.mini tr:last-child td{border-bottom:0}
   flex:1;border:0;background:transparent;color:var(--ink3);
   padding:9px 2px 7px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:3.4rem;
 }
-.tabbar button .gi{font-size:20px;line-height:1}
-.tabbar button.sel{color:var(--accent)}
-.tabbar button[data-nav="tap"] .gi{
-  width:38px;height:38px;border-radius:50%;background:var(--card2);
-  display:flex;align-items:center;justify-content:center;font-size:21px;
-}
-.tabbar button[data-nav="tap"].sel .gi{background:var(--accent);color:var(--accent-ink)}
-.hist-head{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.tabbar button .gi{line-height:1;display:flex;align-items:center;justify-content:center}
+.tabbar button .gi svg{width:23px;height:23px;display:block}
+.tabbar button.sel{color:var(--ink)}
+.hist-head{display:flex;align-items:center;justify-content:center;position:relative;margin-top:14px}
 .hist-title{font-weight:800;font-size:17px}
-.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 11px;font-size:16px;min-height:0}
+.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 11px;font-size:16px;min-height:0;position:absolute;right:0}
 
 /* ---------- Lists in More ---------- */
 .menuitem{
@@ -355,7 +353,7 @@ dialog h3{font-size:17px;margin-bottom:6px}
         <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
         <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
         <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
-        <button type="button" data-k="." class="fn">.</button><button type="button" data-k="0">0</button><button type="button" data-k="back" class="fn">⌫</button>
+        <button type="button" data-k="." class="fn">.</button><button type="button" data-k="0">0</button><button type="button" data-k="back" class="fn">←</button>
       </div>
       <button class="save-btn" id="saveBtn" type="button" disabled>Save</button>
     </div>
@@ -364,7 +362,7 @@ dialog h3{font-size:17px;margin-bottom:6px}
   <!-- ============ HISTORY ============ -->
   <section class="view" id="view-history">
     <div class="hist-head">
-      <span class="hist-title">History</span>
+      <span class="hist-title">Expenses</span>
       <button type="button" class="icon-btn" data-goto="more" aria-label="Settings and more">⚙️</button>
     </div>
     <div class="filters" id="histFilters">
@@ -380,6 +378,7 @@ dialog h3{font-size:17px;margin-bottom:6px}
 
   <!-- ============ ANALYTICS ============ -->
   <section class="view" id="view-analytics">
+    <div class="hist-head"><span class="hist-title">Spending</span></div>
     <button class="menuitem" type="button" data-goto="budgets" style="margin-top:14px"><span class="gi">🎯</span>Budgets<span class="arr">›</span></button>
     <div class="seg" style="margin-top:14px" role="tablist" aria-label="Analytics period">
       <button type="button" id="anMonthBtn" class="sel">Month</button>
@@ -648,9 +647,9 @@ dialog h3{font-size:17px;margin-bottom:6px}
 
 <nav class="tabbar" aria-label="Main">
   <div class="inner">
-    <button type="button" data-nav="history"><span class="gi">🕘</span>History</button>
-    <button type="button" data-nav="tap" class="sel"><span class="gi">◎</span>Tap</button>
-    <button type="button" data-nav="analytics"><span class="gi">📊</span>Analytics</button>
+    <button type="button" data-nav="history"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/></g><g fill="currentColor"><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></g></svg></span>History</button>
+    <button type="button" data-nav="tap" class="sel"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>Tap</button>
+    <button type="button" data-nav="analytics"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5 9 11l3.5 3L19 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H19V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Analytics</button>
   </div>
 </nav>
 <script>
@@ -665,7 +664,7 @@ function defaultCats(){
   return [
     {name:"Food & Drink",emoji:"🍔",color:"#fb923c"},
     {name:"Groceries",emoji:"🛒",color:"#a3e635"},
-    {name:"Transport",emoji:"🚗",color:"#4da3ff"},
+    {name:"Transport",emoji:"🚕",color:"#4da3ff"},
     {name:"Shopping",emoji:"🛍️",color:"#f472b6"},
     {name:"Bills & Utilities",emoji:"💡",color:"#f2b544"},
     {name:"Health",emoji:"🏥",color:"#ff6b5e"},
@@ -687,6 +686,10 @@ function load(){
     if(raw){ S = JSON.parse(raw); if(!S.settings) S = freshState(); }
     else S = freshState();
   }catch(e){ S = freshState(); }
+  /* Tappy-style emoji: taxi for Transport (migrates saved categories once) */
+  var migrated=false;
+  S.cats.forEach(function(c){ if(c.name==="Transport" && c.emoji==="🚗"){ c.emoji="🚕"; migrated=true; } });
+  if(migrated) save();
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
 load();
@@ -966,7 +969,8 @@ function renderHistory(){
       var b=document.createElement("button"); b.type="button"; b.className="txrow";
       b.innerHTML='<span class="ic" style="background:'+esc(c.color)+'26">'+esc(c.emoji)+'</span>'+
         '<span class="mid"><span class="c">'+esc(tx.category)+'</span><br/><span class="n">'+esc(tx.note||tx.payment||"")+'</span></span>'+
-        '<span class="amt '+(tx.type==="income"?"inc":"exp")+'">'+(tx.type==="income"?"+":"−")+fmt(tx.amount).replace("-","")+'</span>';
+        '<span class="ramt"><span class="amt '+(tx.type==="income"?"inc":"exp")+'">'+(tx.type==="income"?"+":"−")+fmt(tx.amount).replace("-","")+'</span>'+
+        '<span class="rt">'+esc(tx.payment||"")+'</span></span>';
       b.querySelector(".amt").textContent=(tx.type==="income"?"+":"−")+fmt(tx.amount);
       b.addEventListener("click",function(){ openEdit(tx.id); });
       g.appendChild(b);
@@ -1036,7 +1040,7 @@ function legendHTML(totals){
   if(!totals.length) return "";
   return totals.slice(0,6).map(function(t){
     var c=catOf(t.name);
-    return '<div class="li"><span class="dot" style="background:'+esc(c.color)+'"></span>'+esc(c.emoji)+" "+esc(t.name)+
+    return '<div class="li"><span class="bar" style="background:'+esc(c.color)+'"></span>'+esc(t.name)+
       ' <span class="muted">('+Math.round(t.total/total*100)+'%)</span><span class="amt">'+fmt(t.total)+'</span></div>';
   }).join("");
 }
@@ -1080,7 +1084,7 @@ function renderAnMonth(){
     '<div class="statgrid"><div class="stat"><div class="k">Income</div><div class="v green">'+fmt(inc)+'</div></div>'+
     '<div class="stat"><div class="k">Expenses</div><div class="v red">'+fmt(exp)+'</div></div>'+
     '<div class="stat"><div class="k">Saved</div><div class="v">'+fmt(inc-exp)+'</div></div></div>'+
-    '<div class="card"><h3>Top categories — '+esc(monthName(mk))+'</h3><div class="donut-wrap">'+donutSVG(totals)+'<div class="legend">'+legendHTML(totals)+'</div></div></div>'+
+    '<div class="card"><h3>By category <span class="sub">'+esc(monthName(mk))+'</span></h3><div class="donut-wrap">'+donutSVG(totals)+'<div class="legend">'+legendHTML(totals)+'</div></div></div>'+
     '<div class="card"><h3>Spending trend <span class="sub">last 6 months</span></h3>'+trendRows+'</div>'+
     '<div class="card"><h3>Highlights</h3>'+
       '<table class="mini"><tr><td>Biggest expense</td><td class="num">'+(biggest?esc(biggest.category)+" · "+fmt(biggest.amount):"—")+'</td></tr>'+
@@ -1445,7 +1449,9 @@ function parseCsvText(text){
       var nd=normStmtDate(p);
       if(!date && nd && /\d/.test(p) && p.length>=6){ date=nd; return; }
       var num=p.replace(/[₹$€£,\s]/g,"").replace(/^(dr|cr)$/i,"");
-      if(amt===null && /^-?\d+(\.\d{1,2})?$/.test(num) && num!=="" && !/^\d{4}$/.test(num)){ amt=parseFloat(num); return; }
+      /* A bare 4-digit year (1900–2100) is not an amount — but ₹1000, ₹2500 etc. are, so only exclude the year range */
+      var isYear = /^\d{4}$/.test(num) && +num>=1900 && +num<=2100;
+      if(amt===null && /^-?\d+(\.\d{1,2})?$/.test(num) && num!=="" && !isYear){ amt=parseFloat(num); return; }
       if(p) descParts.push(p);
     });
     if(date && amt!==null && amt!==0){
