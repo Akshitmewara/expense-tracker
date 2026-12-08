@@ -281,6 +281,14 @@ code.link{
 }
 .matchrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .matchrow:last-child{border-bottom:0}
+.mailrow{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mailrow:last-child{border-bottom:0}
+.mailrow .mrow1{display:flex;gap:8px;align-items:center}
+.mailrow .mrow1 .who{flex:1;min-width:0}
+.mailrow .mrow2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mailrow input[type="number"]{width:96px;text-align:right}
+.mailrow select{max-width:150px}
+.mailbadge{font-size:13px;font-weight:700;padding:6px 10px;border-radius:99px;background:var(--accent);color:var(--accent-ink);border:0;cursor:pointer;flex:none}
 .matchrow label{display:flex;gap:10px;align-items:flex-start;flex:1;cursor:pointer;padding:2px}
 .matchrow input[type="checkbox"]{width:20px;height:20px;margin-top:2px;flex:none}
 .tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;flex:none}
@@ -363,6 +371,7 @@ dialog h3{font-size:17px;margin-bottom:6px}
   <section class="view" id="view-history">
     <div class="hist-head">
       <span class="hist-title">Expenses</span>
+      <button type="button" class="mailbadge hidden" id="mailBadgeBtn" data-goto="email">✉️ <span id="mailBadgeN">0</span> to review</button>
       <button type="button" class="icon-btn" data-goto="more" aria-label="Settings and more">⚙️</button>
     </div>
     <div class="filters" id="histFilters">
@@ -524,13 +533,29 @@ dialog h3{font-size:17px;margin-bottom:6px}
   <section class="view" id="view-email">
     <div class="btnrow" style="margin-top:14px"><button class="btn" type="button" data-back="settings">‹ Settings</button></div>
     <div class="card">
-      <h3>Import from email</h3>
-      <p class="small muted" style="margin:0 0 10px">Boone reads your HDFC Bank alert emails, pulls out each payment, and sends you a file. Pick that file here, tick the ones that are right, fix the category if needed, and add them. Nothing is added until you tap Add — and entries already in your log are marked as duplicates and skipped.</p>
-      <input type="file" id="emailFile" accept="application/json,.json" class="hidden" />
+      <h3>Mail tracking</h3>
+      <p class="small muted" style="margin:0 0 10px">Payments Boone finds in your HDFC Bank alert emails appear here. Approve the ones that are right, fix the amount or category first if needed, or remove the ones you don't want. Nothing is added until you approve it.</p>
+      <div id="mailStatus" class="small" style="margin:6px 0 10px"></div>
       <div class="btnrow">
-        <button class="btn primary" id="emailPick" type="button">Choose email transactions file</button>
+        <button class="btn primary" id="mailRefresh" type="button">Refresh</button>
+        <button class="btn" id="mailReset" type="button">Reset reviewed</button>
       </div>
-      <div id="emailStatus" class="small" style="margin-top:10px"></div>
+    </div>
+    <div class="card hidden" id="mailCard">
+      <h3>Waiting for review</h3>
+      <div id="mailSummary" class="small muted" style="margin-bottom:6px"></div>
+      <div id="mailList"></div>
+    </div>
+    <div class="card">
+      <details>
+        <summary style="font-weight:700;cursor:pointer;padding:6px 0">No feed linked? Import a file instead</summary>
+        <p class="small muted" style="margin:8px 0 10px">Boone can also send you a file with the payments. Pick that file here, tick the ones that are right, and add them.</p>
+        <input type="file" id="emailFile" accept="application/json,.json" class="hidden" />
+        <div class="btnrow">
+          <button class="btn primary" id="emailPick" type="button">Choose email transactions file</button>
+        </div>
+        <div id="emailStatus" class="small" style="margin-top:10px"></div>
+      </details>
     </div>
     <div class="card hidden" id="emailCard">
       <h3>From your email</h3>
@@ -633,11 +658,14 @@ dialog h3{font-size:17px;margin-bottom:6px}
     </div>
 
     <div class="card">
-      <h3>Email transactions</h3>
-      <p class="small muted" style="margin:0 0 10px">Boone watches your HDFC Bank alert emails and sends you the payments to review. Pick the file he sends, tick what's right, and add it — nothing goes in without your tap.</p>
+      <h3>Mail tracking</h3>
+      <p class="small muted" style="margin:0 0 10px">Boone reads your HDFC Bank alert emails and the payments appear here for review — no files, nothing to download. Approve the right ones, fix the amount or category first if needed, or remove the rest.</p>
+      <div class="field"><label for="mailFeedInput">Feed link</label><input type="url" id="mailFeedInput" placeholder="https://…" /></div>
       <div class="btnrow">
-        <button class="btn primary" id="emailGoBtn" type="button">Review email transactions</button>
+        <button class="btn primary" id="mailFeedSave" type="button">Save link</button>
+        <button class="btn" id="emailGoBtn" type="button">Review mail</button>
       </div>
+      <div id="mailFeedStatus" class="small muted" style="margin-top:8px"></div>
     </div>
 
     <div class="card">
@@ -813,6 +841,7 @@ function show(view){
   if(view==="report") renderReport();
   if(view==="recur") renderRecurring();
   if(view==="settings") renderSettings();
+  if(view==="email") loadMailFeed();
 }
 document.querySelector(".tabbar").addEventListener("click",function(e){
   var b = e.target.closest("button[data-nav]"); if(b) show(b.getAttribute("data-nav"));
@@ -1553,6 +1582,123 @@ $("emailImport").addEventListener("click",function(){
 });
 $("emailClear").addEventListener("click",function(){ emailRows=[]; renderEmailRows(); $("emailStatus").textContent=""; });
 
+/* ================= Mail tracking inbox (live feed from Boone) ================= */
+var mailFeed=[];
+function mailDone(){ return S.mailDone||{}; }
+function mailMark(id,what){ if(!S.mailDone) S.mailDone={}; S.mailDone[id]=what; save(); }
+function mailFindDup(r){
+  for(var i=0;i<S.txs.length;i++){
+    var tx=S.txs[i];
+    if(Math.abs(tx.amount-r.amount)<0.01 && tx.type===r.type){
+      var dd=Math.abs((parseD(tx.date)-parseD(r.date))/86400000);
+      if(dd<=1) return tx;
+    }
+  }
+  return null;
+}
+function mailCat(r){
+  if(r.category && r.category!=="Other" && catExists(r.category)) return r.category;
+  return guessCategory(r.desc);
+}
+function updateMailBadge(){
+  var b=$("mailBadgeBtn"); if(!b) return;
+  if(!S.settings.mailFeedUrl){ b.classList.add("hidden"); return; }
+  var done=mailDone(), n=0;
+  mailFeed.forEach(function(r){ if(!done[r.id]) n++; });
+  if(n>0){ b.classList.remove("hidden"); $("mailBadgeN").textContent=n; }
+  else b.classList.add("hidden");
+}
+function loadMailFeed(cb){
+  var url=S.settings.mailFeedUrl||"";
+  var st=$("mailStatus");
+  if(!url){
+    if(st) st.textContent="Not linked yet — open the feed link Boone sent you, or paste it in Settings → Mail tracking.";
+    mailFeed=[]; renderMailRows(); if(cb) cb(false); return;
+  }
+  if(typeof window.fetch!=="function"){
+    if(st) st.textContent="This browser can't reach the feed — update it and try again.";
+    if(cb) cb(false); return;
+  }
+  if(st) st.textContent="Checking email…";
+  window.fetch(url,{cache:"no-store"}).then(function(res){
+    if(!res.ok) throw new Error("http "+res.status);
+    return res.json();
+  }).then(function(data){
+    var list = data && Array.isArray(data.transactions) ? data.transactions : (Array.isArray(data) ? data : null);
+    mailFeed=(list||[]).map(function(t){
+      return { id:String(t.id||""), date:String(t.date||"").slice(0,10), desc:String(t.payee||t.desc||""),
+               amount:Math.abs(Number(t.amount)||0), type:t.type==="income"?"income":"expense",
+               category:t.category||"" };
+    }).filter(function(r){ return r.id && r.date && r.amount>0 && r.desc; });
+    if(st) st.textContent="Linked — last checked just now.";
+    renderMailRows(); if(cb) cb(true);
+  }).catch(function(){
+    if(st) st.textContent="Couldn't reach the feed — check your connection and tap Refresh.";
+    renderMailRows(); if(cb) cb(false);
+  });
+}
+function renderMailRows(){
+  var card=$("mailCard"); if(!card) return;
+  var done=mailDone();
+  var rows=mailFeed.filter(function(r){ return !done[r.id]; });
+  if(!rows.length){ card.classList.add("hidden"); $("mailList").innerHTML=""; updateMailBadge(); return; }
+  card.classList.remove("hidden");
+  var paid=0,recv=0,dups=0;
+  rows.forEach(function(r){ if(r.type==="income") recv+=r.amount; else paid+=r.amount; if(mailFindDup(r)) dups++; });
+  $("mailSummary").innerHTML="<b>"+rows.length+"</b> waiting · paid <b>"+fmt(paid)+"</b> · received <b>"+fmt(recv)+"</b>"+
+    (dups?" · <b>"+dups+"</b> already logged.":"");
+  var box=$("mailList"); box.innerHTML="";
+  rows.forEach(function(r){
+    var m=mailFindDup(r);
+    var d=document.createElement("div"); d.className="mailrow";
+    var opts=S.cats.map(function(c){ return '<option'+(c.name===mailCat(r)?' selected':'')+'>'+esc(c.name)+'</option>'; }).join("");
+    if(m){
+      d.innerHTML='<div class="mrow1"><span class="tag dup">DUPLICATE</span><span class="who"><b>'+esc(r.desc)+'</b><br/><span class="tiny muted">'+esc(niceDate(r.date))+" · matches your logged "+esc(m.category)+'</span></span><b>'+(r.type==="income"?"+":"−")+esc(fmt(r.amount))+'</b></div>'+
+        '<div class="mrow2"><span class="tiny muted">Already in your log — remove it to clear it from here.</span><button class="btn" data-mailrm="'+esc(r.id)+'" type="button">Remove</button></div>';
+    } else {
+      d.innerHTML='<div class="mrow1"><span class="who"><b>'+esc(r.desc)+'</b><br/><span class="tiny muted">'+esc(niceDate(r.date))+' · '+(r.type==="income"?"income":"expense")+'</span></span><b>'+(r.type==="income"?"+":"−")+'</b><input type="number" inputmode="decimal" step="0.01" min="0" data-mailamt="'+esc(r.id)+'" value="'+r.amount+'" aria-label="Amount" /></div>'+
+        '<div class="mrow2"><select data-mailcat="'+esc(r.id)+'" aria-label="Category">'+opts+'</select>'+
+        '<button class="btn primary" data-mailok="'+esc(r.id)+'" type="button">Approve</button>'+
+        '<button class="btn" data-mailrm="'+esc(r.id)+'" type="button">Remove</button></div>';
+    }
+    box.appendChild(d);
+  });
+  updateMailBadge();
+}
+$("mailList").addEventListener("click",function(e){
+  var ok=e.target.closest("[data-mailok]"), rm=e.target.closest("[data-mailrm]");
+  if(ok){
+    var id=ok.getAttribute("data-mailok");
+    var r=null; mailFeed.forEach(function(x){ if(x.id===id) r=x; });
+    if(!r) return;
+    var amtEl=document.querySelector('input[data-mailamt="'+id+'"]');
+    var catEl=document.querySelector('select[data-mailcat="'+id+'"]');
+    var amt=amtEl ? parseFloat(amtEl.value) : r.amount;
+    if(!(amt>0)){ toast("Enter an amount first"); return; }
+    var cat=catEl ? catEl.value : mailCat(r);
+    addTx({ amount:amt, type:r.type, category:cat, note:r.desc||"", payment:"UPI", date:r.date });
+    mailMark(id,"added");
+    renderMailRows();
+    toast("Added "+fmt(amt)+" · "+cat);
+  } else if(rm){
+    var rid=rm.getAttribute("data-mailrm");
+    mailMark(rid,"removed");
+    renderMailRows();
+    toast("Removed from Mail tracking");
+  }
+});
+$("mailRefresh").addEventListener("click",function(){ loadMailFeed(); });
+$("mailReset").addEventListener("click",function(){
+  S.mailDone={}; save(); renderMailRows(); toast("Reviewed entries are back in the list");
+});
+$("mailFeedSave").addEventListener("click",function(){
+  var v=($("mailFeedInput").value||"").trim();
+  if(v && !/^https:\/\//.test(v)){ toast("That doesn't look like a feed link — it should start with https://"); return; }
+  S.settings.mailFeedUrl=v||""; save(); renderSettings();
+  if(v){ toast("Mail tracking linked"); loadMailFeed(); }
+  else toast("Feed link removed");
+});
+
 function parseCsvText(text){
   var rows=[], lines=text.split(/\r?\n/);
   lines.forEach(function(line){
@@ -1653,6 +1799,9 @@ function parseStatementText(text){
 /* ================= Settings ================= */
 var catEditName=null, catEmoji=EMOJIS[0], catColor=PALETTE[0];
 function renderSettings(){
+  /* mail feed link */
+  var mf=$("mailFeedInput"); if(mf) mf.value=S.settings.mailFeedUrl||"";
+  var ms=$("mailFeedStatus"); if(ms) ms.textContent=S.settings.mailFeedUrl ? "Linked — payments from your email will appear under Review mail." : "Not linked yet — open the feed link Boone sent you, or paste it above.";
   /* payday */
   var ps=$("paydaySel"); ps.innerHTML="";
   for(var d=1;d<=28;d++){ var o=document.createElement("option"); o.value=d; o.textContent="Day "+d+" of the month"; ps.appendChild(o); }
@@ -1825,10 +1974,24 @@ renderAmt();
 updateSaveBtn();
 setDateMode("today");
 syncNoteUI();
+/* Mail feed link: ?mailfeed=<url> saves the feed and opens the inbox */
+var mailLinked=false;
+(function(){
+  var q=new URLSearchParams(location.search);
+  var mf=q.get("mailfeed");
+  if(mf){
+    try{ mf=decodeURIComponent(mf); }catch(e){}
+    if(/^https:\/\//.test(mf)){ S.settings.mailFeedUrl=mf; save(); mailLinked=true; }
+    q.delete("mailfeed");
+    var rest=q.toString();
+    history.replaceState(null,"",location.pathname+(rest?"?"+rest:""));
+  }
+})();
 var quickSaved=handleQuickAdd();
 renderChips(); renderAmt(); updateSaveBtn(); syncNoteUI();
-show(quickSaved ? "tap" : "tap");
+show(mailLinked ? "email" : (quickSaved ? "tap" : "tap"));
 if(quickSaved) $("mainScroll").scrollTop=0;
+if(!mailLinked) loadMailFeed();
 </script>
 </body>
 </html>
