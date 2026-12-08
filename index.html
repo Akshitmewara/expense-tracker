@@ -520,6 +520,29 @@ dialog h3{font-size:17px;margin-bottom:6px}
     </div>
   </section>
 
+  <!-- ============ EMAIL IMPORT ============ -->
+  <section class="view" id="view-email">
+    <div class="btnrow" style="margin-top:14px"><button class="btn" type="button" data-back="settings">‹ Settings</button></div>
+    <div class="card">
+      <h3>Import from email</h3>
+      <p class="small muted" style="margin:0 0 10px">Boone reads your HDFC Bank alert emails, pulls out each payment, and sends you a file. Pick that file here, tick the ones that are right, fix the category if needed, and add them. Nothing is added until you tap Add — and entries already in your log are marked as duplicates and skipped.</p>
+      <input type="file" id="emailFile" accept="application/json,.json" class="hidden" />
+      <div class="btnrow">
+        <button class="btn primary" id="emailPick" type="button">Choose email transactions file</button>
+      </div>
+      <div id="emailStatus" class="small" style="margin-top:10px"></div>
+    </div>
+    <div class="card hidden" id="emailCard">
+      <h3>From your email</h3>
+      <div id="emailSummary" class="small muted" style="margin-bottom:6px"></div>
+      <div id="emailList"></div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn primary" id="emailImport" type="button">Add selected</button>
+        <button class="btn" id="emailClear" type="button">Clear</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ SETTINGS ============ -->
   <section class="view" id="view-settings">
     <div class="btnrow" style="margin-top:14px"><button class="btn" type="button" data-back="more">‹ More</button></div>
@@ -606,6 +629,14 @@ dialog h3{font-size:17px;margin-bottom:6px}
       <h3>Add to Home Screen</h3>
       <div class="guide">
         <p>In <b>Safari</b>, tap the <b>Share</b> button → <b>Add to Home Screen</b> → <b>Add</b>. The tracker gets its own icon and opens full-screen like an app — no App Store, no account, no ads.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Email transactions</h3>
+      <p class="small muted" style="margin:0 0 10px">Boone watches your HDFC Bank alert emails and sends you the payments to review. Pick the file he sends, tick what's right, and add it — nothing goes in without your tap.</p>
+      <div class="btnrow">
+        <button class="btn primary" id="emailGoBtn" type="button">Review email transactions</button>
       </div>
     </div>
 
@@ -1438,6 +1469,89 @@ $("matchImport").addEventListener("click",function(){
   else toast("Nothing selected to import");
 });
 $("matchClear").addEventListener("click",function(){ stmtRows=[]; renderMatches(); $("pdfStatus").textContent=""; });
+
+/* ================= Email import (HDFC alert emails, via Boone) ================= */
+var emailRows=[];
+function emailCat(r){
+  if(r.category && r.category!=="Other" && catExists(r.category)) return r.category;
+  return guessCategory(r.desc);
+}
+function classifyEmailRows(rows){
+  emailRows = rows.map(function(r){
+    var match=null;
+    for(var i=0;i<S.txs.length;i++){
+      var tx=S.txs[i];
+      if(Math.abs(tx.amount-r.amount)<0.01 && tx.type===r.type){
+        var dd=Math.abs((parseD(tx.date)-parseD(r.date))/86400000);
+        if(dd<=1){ match=tx; break; }
+      }
+    }
+    return { date:r.date, desc:r.desc, amount:r.amount, type:r.type,
+             category: emailCat(r), match: match };
+  });
+  renderEmailRows();
+}
+function renderEmailRows(){
+  var card=$("emailCard");
+  if(!emailRows.length){ card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  var paid=0,recv=0,dups=0,news=0;
+  emailRows.forEach(function(r){ if(r.type==="income") recv+=r.amount; else paid+=r.amount; if(r.match) dups++; else news++; });
+  $("emailSummary").innerHTML="From email: <b>"+emailRows.length+"</b> transactions · paid <b>"+fmt(paid)+"</b> · received <b>"+fmt(recv)+"</b><br/>"+
+    "<b>"+dups+"</b> already logged (duplicates — will be skipped) · <b>"+news+"</b> new (tick to add).";
+  var box=$("emailList"); box.innerHTML="";
+  emailRows.forEach(function(r,i){
+    var d=document.createElement("div"); d.className="matchrow";
+    if(r.match){
+      d.innerHTML='<span class="tag dup">DUPLICATE</span><span style="flex:1"><b>'+esc(r.desc||r.type)+'</b><br/><span class="tiny muted">'+esc(niceDate(r.date))+" · matches your logged "+esc(r.match.category)+'</span></span><b>'+(r.type==="income"?"+":"−")+esc(fmt(r.amount))+'</b>';
+    } else {
+      var opts=S.cats.map(function(c){ return '<option'+(c.name===r.category?' selected':'')+'>'+esc(c.name)+'</option>'; }).join("");
+      d.innerHTML='<label><input type="checkbox" data-ei="'+i+'" checked /><span><b>'+esc(r.desc||r.type)+'</b><br/><span class="tiny muted">'+esc(niceDate(r.date))+'</span></span></label><select data-ecat="'+i+'" style="max-width:150px">'+opts+'</select><span class="tag new">NEW</span><b>'+(r.type==="income"?"+":"−")+esc(fmt(r.amount))+'</b>';
+    }
+    box.appendChild(d);
+  });
+}
+$("emailGoBtn").addEventListener("click",function(){ show("email"); });
+$("emailPick").addEventListener("click",function(){ $("emailFile").click(); });
+function parseEmailFile(text){
+  try{
+    var data=JSON.parse(String(text));
+    var list = data && Array.isArray(data.transactions) ? data.transactions : (Array.isArray(data) ? data : null);
+    if(!list || !list.length) return null;
+    var rows=list.map(function(t){
+      return { date: String(t.date||"").slice(0,10), desc: String(t.payee||t.desc||""),
+               amount: Math.abs(Number(t.amount)||0), type: t.type==="income"?"income":"expense",
+               category: t.category||"" };
+    }).filter(function(r){ return r.date && r.amount>0 && r.desc; });
+    return rows.length ? rows : null;
+  }catch(e){ return null; }
+}
+$("emailFile").addEventListener("change",function(){
+  var f=this.files[0]; if(!f) return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var rows=parseEmailFile(rd.result);
+    if(!rows){ toast("That file is not an email transactions file"); return; }
+    $("emailStatus").textContent="Read "+rows.length+" transactions from "+f.name+".";
+    classifyEmailRows(rows);
+  };
+  rd.readAsText(f); this.value="";
+});
+$("emailImport").addEventListener("click",function(){
+  var boxes=document.querySelectorAll("input[data-ei]"), n=0;
+  boxes.forEach(function(b){
+    if(b.checked){
+      var r=emailRows[+b.getAttribute("data-ei")];
+      var sel=document.querySelector('select[data-ecat="'+b.getAttribute("data-ei")+'"]');
+      var cat= sel ? sel.value : r.category;
+      addTx({ amount:r.amount, type:r.type, category:cat, note:r.desc||"", payment:"UPI", date:r.date });
+      n++;
+    }
+  });
+  if(n){ classifyEmailRows(emailRows.map(function(r){ return {date:r.date,desc:r.desc,amount:r.amount,type:r.type,category:r.category}; })); toast("Added "+n+" entr"+(n===1?"y":"ies")+" from email"); }
+  else toast("Nothing selected to add");
+});
+$("emailClear").addEventListener("click",function(){ emailRows=[]; renderEmailRows(); $("emailStatus").textContent=""; });
 
 function parseCsvText(text){
   var rows=[], lines=text.split(/\r?\n/);
